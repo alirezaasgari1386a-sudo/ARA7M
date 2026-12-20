@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<section class="form-wrap"><span class="eyebrow">خوش برگشتی</span><h1>ورود به ARA7</h1><form method="post" class="form-card">{% csrf_token %}{{ form.as_p }}<button class="btn">ورود به حساب</button></form><p class="form-note">حساب نداری؟ <a href="{% url 'register' %}">ثبت‌نام کن</a></p></section>{% endblock %}

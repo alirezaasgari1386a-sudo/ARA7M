@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<section class="form-wrap wide"><span class="eyebrow">تحریریه ARA7</span><h1>{{ heading }}</h1><form method="post" class="form-card">{% csrf_token %}{{ form.as_p }}<button class="btn">ذخیره مطلب</button> <a class="text-btn" href="{% url 'editor' %}">انصراف</a></form></section>{% endblock %}

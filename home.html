@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+ <div class="hero-copy"><span class="eyebrow">پایگاه دانش فارسی</span><h1>جهان را با <em>دانش</em><br>کشف کن.</h1>
+ <p>از کوچک‌ترین ذرات تا دورترین کهکشان‌ها؛ مسیر یادگیری از اینجا آغاز می‌شود.</p>
+ <form class="search" method="get" action="{% url 'home' %}"><span>⌕</span><input name="q" value="{{ query }}" placeholder="چه چیزی می‌خواهی یاد بگیری؟"><button>جست‌وجو</button></form>
+ <div class="hero-meta"><span>✦ دانش برای همه</span><span>◈ محتوای فارسی</span><span>⌁ یادگیری پیوسته</span></div></div>
+ <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="planet">A<span>7</span></div><div class="float-card card-one">01 <b>پرسش کن</b></div><div class="float-card card-two">02 <b>کشف کن</b></div><div class="star s1">✦</div><div class="star s2">✧</div></div>
+</section>
+<section class="section" id="categories"><div class="section-head"><div><span class="eyebrow">نقشه دانش</span><h2>از کجا شروع کنیم؟</h2></div><span class="muted">حوزه مورد علاقه‌ات را انتخاب کن</span></div>
+<div class="category-grid">
+{% for c in categories %}<a class="category-card" href="?category={{ c.slug }}"><span class="cat-symbol">{% cycle "⚛" "✧" "⌬" "◉" "⌁" "✺" "∿" %}</span><b>{{ c.name }}</b><small>{{ c.description|default:"مطالب و مقاله‌های تخصصی" }}</small><span class="arrow">←</span></a>{% empty %}
+<div class="empty">هنوز دسته‌بندی ثبت نشده است.</div>{% endfor %}
+</div></section>
+<section class="section"><div class="section-head"><div><span class="eyebrow">کتابخانه ARA7</span><h2>{% if query %}نتایج جست‌وجو{% else %}تازه‌ترین مقاله‌ها{% endif %}</h2></div><span class="muted">{{ articles|length }} مطلب</span></div>
+<div class="article-grid">{% for article in articles %}<a class="article-card" href="{{ article.get_absolute_url }}"><div class="article-top"><span>{{ article.category.name }}</span><span>↗</span></div><h3>{{ article.title }}</h3><p>{{ article.summary }}</p><div class="article-foot"><span>{{ article.author.username }}</span><span>{{ article.created_at|date:"Y/m/d" }}</span></div></a>{% empty %}<div class="empty">مطلبی پیدا نشد. {% if query %}عبارت دیگری جست‌وجو کن.{% else %}به‌زودی مقاله‌های علمی اینجا منتشر می‌شوند.{% endif %}</div>{% endfor %}</div></section>
+<section class="join-banner"><div><span class="eyebrow">عضوی از مسیر دانش باش</span><h2>یادگیری با یک قدم آغاز می‌شود.</h2><p>حساب کاربری بساز و پروفایل علمی خودت را داشته باش.</p></div><a class="btn" href="{% url 'register' %}">ایجاد حساب کاربری ←</a></section>
+{% endblock %}

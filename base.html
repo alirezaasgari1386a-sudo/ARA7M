@@ -1,0 +1,12 @@
+{% load static %}
+<!doctype html><html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Anik | جهان علم و فضا{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head><body>
+<header class="top"><a class="brand" href="/">ANIK<span>.</span></a>
+<nav><a href="/">خانه</a><a href="#topics">موضوعات</a><a href="#about">درباره آنیک</a></nav>
+<a class="admin-link" href="/admin/">ورود مدیر</a></header>
+<main>{% block content %}{% endblock %}</main>
+<footer id="about"><b>ANIK</b> — پنجره‌ای به جهان علم، فضا و ناشناخته‌ها</footer>
+</body></html>

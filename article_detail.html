@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} | ARA7{% endblock %}
+{% block content %}<article class="article-page"><a class="back-link" href="{% url 'home' %}">← بازگشت به کتابخانه</a><span class="eyebrow">{{ article.category.name }}</span><h1>{{ article.title }}</h1><p class="lead">{{ article.summary }}</p><div class="article-meta">نویسنده: {{ article.author.username }} <span>•</span> {{ article.created_at|date:"Y/m/d" }}</div><div class="article-body">{{ article.content|linebreaks }}</div></article>{% endblock %}
